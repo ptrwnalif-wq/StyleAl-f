@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleAl'f — Fashion Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SOAL 1 — Struktur Semantik HTML5
+       Tag: <header> <nav> <main> <section> <footer>
+       ============================================================ -->
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-style">Style</span><span class="logo-alf">Al'f</span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="#hero"    class="nav-link active">Beranda</a></li>
+          <li><a href="#produk"  class="nav-link">Produk</a></li>
+          <li><a href="#katalog" class="nav-link">Katalog</a></li>
+          <li><a href="#beli"    class="nav-link nav-cta">Beli Sekarang</a></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi Mobile">
+      <ul>
+        <li><a href="#hero"    onclick="closeMobile()">Beranda</a></li>
+        <li><a href="#produk"  onclick="closeMobile()">Produk</a></li>
+        <li><a href="#katalog" onclick="closeMobile()">Katalog</a></li>
+        <li><a href="#beli"    onclick="closeMobile()">Beli Sekarang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">✦ New Collection 2025 ✦</p>
+      <h1 class="hero-title">
+        Ekspresikan<br/>
+        <em>Gayamu</em><br/>
+        Sendiri
+      </h1>
+      <p class="hero-sub">
+        Koleksi fashion terkini yang dirancang untuk jiwa modern —<br/>
+        elegan, berani, dan tak terlupakan.
+      </p>
+      <div class="hero-actions">
+        <a href="#produk" class="btn-hero-primary">Jelajahi Koleksi</a>
+        <a href="#beli"   class="btn-hero-ghost">Beli Sekarang →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>2.4K+</strong><span>Pelanggan</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>180+</strong><span>Produk</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>4.9★</strong><span>Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float card-f1">
+        <span class="hcf-icon">👗</span>
+        <div><strong>Maxi Dress</strong><br/><small>Rp 289.000</small></div>
+      </div>
+      <div class="hero-fashion-circle">
+        <div class="fashion-emoji">🛍️</div>
+      </div>
+      <div class="hero-card-float card-f2">
+        <span class="hcf-icon">👟</span>
+        <div><strong>Sneakers</strong><br/><small>Rp 459.000</small></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ============================================================
+         SOAL 2 — CSS Flexbox: Kartu Produk
+         Responsif dengan Media Query breakpoint 768px
+         ============================================================ -->
+    <section id="produk" class="section-produk">
+      <div class="section-head">
+        <p class="section-eyebrow">— Koleksi Terpilih —</p>
+        <h2 class="section-title">Produk <em>Unggulan</em></h2>
+        <p class="section-desc">Pilihan terpopuler minggu ini. Stok sangat terbatas — segera dapatkan!</p>
+      </div>
+
+      <!-- SOAL 2: Flexbox layout, min 3 kartu, horizontal desktop / vertikal mobile -->
+      <div class="cards-wrap" id="produkCards">
+
+        <article class="card" data-delay="0">
+          <div class="card-img" style="--card-hue: #dce8ff;">
+            <div class="card-emoji">👗</div>
+            <span class="card-badge badge-hot">Best Seller</span>
+            <button class="card-wish" title="Wishlist">♡</button>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Wanita</span>
+            <h3 class="card-name">Maxi Dress Elegan</h3>
+            <p class="card-desc">Gaun panjang katun premium — sempurna untuk acara formal maupun kasual.</p>
+            <div class="card-footer">
+              <div>
+                <s class="card-old-price">Rp 350.000</s>
+                <div class="card-price">Rp 289.000</div>
+              </div>
+              <button class="btn-keranjang" onclick="addToCart('Maxi Dress Elegan','Wanita','👗',289000)">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-delay="100">
+          <div class="card-img" style="--card-hue: #dff0e8;">
+            <div class="card-emoji">👔</div>
+            <span class="card-badge badge-new">New</span>
+            <button class="card-wish" title="Wishlist">♡</button>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Pria</span>
+            <h3 class="card-name">Kemeja Slim Fit</h3>
+            <p class="card-desc">Kemeja linen breathable dengan potongan slim modern, tersedia 6 warna.</p>
+            <div class="card-footer">
+              <div>
+                <s class="card-old-price">Rp 270.000</s>
+                <div class="card-price">Rp 219.000</div>
+              </div>
+              <button class="btn-keranjang" onclick="addToCart('Kemeja Slim Fit','Pria','👔',219000)">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-delay="200">
+          <div class="card-img" style="--card-hue: #e8e4ff;">
+            <div class="card-emoji">👟</div>
+            <button class="card-wish" title="Wishlist">♡</button>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Aksesori</span>
+            <h3 class="card-name">Sneakers Urban</h3>
+            <p class="card-desc">Sepatu kasual sol foam memory — nyaman sepanjang hari, gaya sepanjang waktu.</p>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">Rp 459.000</div>
+              </div>
+              <button class="btn-keranjang" onclick="addToCart('Sneakers Urban','Aksesori','👟',459000)">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-delay="300">
+          <div class="card-img" style="--card-hue: #fff0dc;">
+            <div class="card-emoji">🧥</div>
+            <span class="card-badge badge-sale">Sale 20%</span>
+            <button class="card-wish" title="Wishlist">♡</button>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Unisex</span>
+            <h3 class="card-name">Hoodie Oversize</h3>
+            <p class="card-desc">Hoodie tebal anti-angin, desain minimalis modern cocok untuk semua gender.</p>
+            <div class="card-footer">
+              <div>
+                <s class="card-old-price">Rp 430.000</s>
+                <div class="card-price">Rp 349.000</div>
+              </div>
+              <button class="btn-keranjang" onclick="addToCart('Hoodie Oversize','Unisex','🧥',349000)">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-delay="400">
+          <div class="card-img" style="--card-hue: #fde8ee;">
+            <div class="card-emoji">👜</div>
+            <span class="card-badge badge-new">New</span>
+            <button class="card-wish" title="Wishlist">♡</button>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Aksesori</span>
+            <h3 class="card-name">Tas Selempang Mini</h3>
+            <p class="card-desc">Tas kulit sintetis premium dengan kompartemen teratur dan tali adjustable.</p>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">Rp 179.000</div>
+              </div>
+              <button class="btn-keranjang" onclick="addToCart('Tas Selempang Mini','Aksesori','👜',179000)">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-delay="500">
+          <div class="card-img" style="--card-hue: #e0f4ff;">
+            <div class="card-emoji">🧣</div>
+            <button class="card-wish" title="Wishlist">♡</button>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Unisex</span>
+            <h3 class="card-name">Scarf Cashmere</h3>
+            <p class="card-desc">Syal cashmere lembut dengan motif elegan — kehangatan bertemu keanggunan.</p>
+            <div class="card-footer">
+              <div>
+                <div class="card-price">Rp 139.000</div>
+              </div>
+              <button class="btn-keranjang" onclick="addToCart('Scarf Cashmere','Unisex','🧣',139000)">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SOAL 5 — JavaScript DOM: Katalog Dinamis
+         Data: array of object (min 4 item)
+         Fitur: tampil, tambah, hapus — tanpa reload
+         ============================================================ -->
+    <section id="katalog" class="section-katalog">
+      <div class="katalog-inner">
+        <div class="section-head light">
+          <p class="section-eyebrow">— Manajemen Produk —</p>
+          <h2 class="section-title">Katalog <em>Dinamis</em></h2>
+          <p class="section-desc">Tambah atau hapus item secara langsung — perubahan terjadi real-time tanpa reload halaman.</p>
+        </div>
+
+        <div class="katalog-toolbar">
+          <div class="toolbar-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Cari nama produk..." oninput="renderKatalog()" />
+          </div>
+          <select id="filterKat" onchange="renderKatalog()">
+            <option value="">Semua Kategori</option>
+            <option value="Wanita">Wanita</option>
+            <option value="Pria">Pria</option>
+            <option value="Aksesori">Aksesori</option>
+            <option value="Unisex">Unisex</option>
+          </select>
+          <div class="item-count" id="itemCount">0 item</div>
+        </div>
+
+        <div class="katalog-grid" id="katalogGrid"></div>
+
+        <!-- Form tambah item -->
+        <div class="add-form">
+          <div class="add-form-title">✦ Tambah Produk Baru</div>
+          <div class="add-form-fields">
+            <label class="field-group">
+              <span>Nama Produk</span>
+              <input type="text" id="newName" placeholder="cth. Blouse Polkadot" />
+            </label>
+            <label class="field-group">
+              <span>Kategori</span>
+              <select id="newKat">
+                <option value="Wanita">Wanita</option>
+                <option value="Pria">Pria</option>
+                <option value="Aksesori">Aksesori</option>
+                <option value="Unisex">Unisex</option>
+              </select>
+            </label>
+            <label class="field-group">
+              <span>Harga (Rp)</span>
+              <input type="number" id="newHarga" placeholder="cth. 150000" min="0" />
+            </label>
+            <label class="field-group">
+              <span>Ikon Emoji</span>
+              <input type="text" id="newIcon" placeholder="cth. 👒" maxlength="2" />
+            </label>
+            <button class="btn-add-item" onclick="addItem()">+ Tambah</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SOAL 3 — Form HTML (5+ jenis input berbeda, validasi HTML5)
+         SOAL 4 — Validasi JavaScript (kosong, email, angka positif,
+                  pesan error informatif di bawah setiap field)
+         ============================================================ -->
+    <section id="beli" class="section-beli">
+      <div class="beli-inner">
+        <div class="beli-left">
+          <p class="section-eyebrow">— Checkout —</p>
+          <h2 class="section-title">Form <em>Pembelian</em></h2>
+          <p class="section-desc">Lengkapi data di bawah untuk menyelesaikan pesanan Anda dengan aman dan cepat.</p>
+
+          <div class="beli-trust">
+            <div class="trust-item">🔒 <span>Pembayaran Aman</span></div>
+            <div class="trust-item">🚚 <span>Gratis Ongkir</span></div>
+            <div class="trust-item">↩️ <span>Retur 30 Hari</span></div>
+          </div>
+
+          <div class="order-summary" id="orderSummary">
+            <div class="os-title">Ringkasan Keranjang</div>
+            <div class="os-items" id="osItems">
+              <p class="os-empty">Belum ada item di keranjang.</p>
+            </div>
+            <div class="os-total" id="osTotal"></div>
+          </div>
+        </div>
+
+        <div class="beli-right">
+          <form id="beliForm" novalidate onsubmit="submitForm(event)">
+
+            <!-- input text: nama -->
+            <div class="fg">
+              <label class="flabel">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="fNama" placeholder="John Doe" autocomplete="name"
+                     oninput="validate('fNama')" />
+              <span class="ferr" id="fNama-err"></span>
+            </div>
+
+            <!-- input email -->
+            <div class="fg">
+              <label class="flabel">Alamat Email <span class="req">*</span></label>
+              <input type="email" id="fEmail" placeholder="nama@email.com" autocomplete="email"
+                     oninput="validate('fEmail')" />
+              <span class="ferr" id="fEmail-err"></span>
+            </div>
+
+            <div class="fg-row">
+              <!-- input password -->
+              <div class="fg">
+                <label class="flabel">Password Akun <span class="req">*</span></label>
+                <input type="password" id="fPass" placeholder="Min. 6 karakter"
+                       oninput="validate('fPass')" />
+                <span class="ferr" id="fPass-err"></span>
+              </div>
+
+              <!-- input number: telepon -->
+              <div class="fg">
+                <label class="flabel">Nomor Telepon <span class="req">*</span></label>
+                <input type="number" id="fTelp" placeholder="08xxxxxxxxxx"
+                       oninput="validate('fTelp')" />
+                <span class="ferr" id="fTelp-err"></span>
+              </div>
+            </div>
+
+            <div class="fg-row">
+              <!-- input number: jumlah -->
+              <div class="fg">
+                <label class="flabel">Jumlah Pesanan <span class="req">*</span></label>
+                <input type="number" id="fJumlah" placeholder="1" min="1"
+                       oninput="validate('fJumlah')" />
+                <span class="ferr" id="fJumlah-err"></span>
+              </div>
+
+              <!-- input select: ukuran -->
+              <div class="fg">
+                <label class="flabel">Ukuran Produk <span class="req">*</span></label>
+                <select id="fUkuran" onchange="validate('fUkuran')">
+                  <option value="">-- Pilih Ukuran --</option>
+                  <option value="XS">XS — Extra Small</option>
+                  <option value="S">S — Small</option>
+                  <option value="M">M — Medium</option>
+                  <option value="L">L — Large</option>
+                  <option value="XL">XL — Extra Large</option>
+                  <option value="XXL">XXL — Double Extra Large</option>
+                </select>
+                <span class="ferr" id="fUkuran-err"></span>
+              </div>
+            </div>
+
+            <!-- input radio: metode pembayaran -->
+            <div class="fg">
+              <label class="flabel">Metode Pembayaran <span class="req">*</span></label>
+              <div class="radio-group" id="fPembayaran">
+                <label class="radio-card">
+                  <input type="radio" name="pembayaran" value="transfer" onchange="validate('fPembayaran')" />
+                  <span class="rc-inner"><span class="rc-icon">🏦</span><span>Transfer Bank</span></span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="pembayaran" value="cod" onchange="validate('fPembayaran')" />
+                  <span class="rc-inner"><span class="rc-icon">🚪</span><span>COD</span></span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="pembayaran" value="ewallet" onchange="validate('fPembayaran')" />
+                  <span class="rc-inner"><span class="rc-icon">📱</span><span>E-Wallet</span></span>
+                </label>
+              </div>
+              <span class="ferr" id="fPembayaran-err"></span>
+            </div>
+
+            <!-- input checkbox: layanan tambahan -->
+            <div class="fg">
+              <label class="flabel">Layanan Tambahan</label>
+              <div class="check-group">
+                <label class="check-card">
+                  <input type="checkbox" name="layanan" value="gift" />
+                  <span>🎁 Gift Wrap</span>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" name="layanan" value="express" />
+                  <span>⚡ Pengiriman Express</span>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" name="layanan" value="insurance" />
+                  <span>🛡 Asuransi Paket</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- textarea: alamat -->
+            <div class="fg">
+              <label class="flabel">Alamat Pengiriman <span class="req">*</span></label>
+              <textarea id="fAlamat" rows="3" placeholder="Jl. Merdeka No. 1, Kelurahan, Kota, Provinsi, Kode Pos"
+                        oninput="validate('fAlamat')"></textarea>
+              <span class="ferr" id="fAlamat-err"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">
+              <span id="submitText">🛒 Konfirmasi Pembelian</span>
+            </button>
+
+            <div class="form-success" id="formSuccess">
+              <span class="fs-icon">✅</span>
+              <div>
+                <strong>Pesanan Berhasil Dikirim!</strong><br/>
+                Terima kasih telah berbelanja di StyleAl'f. Kami akan segera memproses pesanan Anda.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Style<span>Al'f</span></div>
+        <p>Fashion terkini untuk jiwa modern — elegan, berani, tak terlupakan.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#hero">Beranda</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+          <li><a href="#beli">Beli Sekarang</a></li>
+        </ul>
+      </div>
+      <div class="footer-info">
+        <h4>Informasi</h4>
+        <address>
+          Universitas Muhammadiyah Sumatera Utara<br/>
+          Fak. Ilmu Komputer & Teknologi Informasi<br/>
+          Praktikum Pemrograman Web Dasar<br/>
+          Semester IV / Kelas E — 2025/2026
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 StyleAl'f — Dibuat untuk UTS Praktikum Pemweb Dasar Kelas E</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
